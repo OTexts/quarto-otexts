@@ -48,9 +48,11 @@ $callout-color-tip: $theme-orange !default;
 
 // Hyphenate ragged-right body text (by the page's lang), but not the
 // sidebar or TOC, and avoid short last lines; headings are balanced over
-// their lines instead, unhyphenated
+// their lines instead, unhyphenated. Only words of 8+ letters are split,
+// leaving at least 4 on each side (the default 5 2 2 hyphenates too often)
 main :is(p, li, dd, blockquote) {
   hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
 }
 
 p {
