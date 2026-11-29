@@ -481,6 +481,15 @@ nav[role="doc-toc"] .nav-link > .header-section-number {
   text-indent: 0;
 }
 
+// Unnumbered subsections under a numbered section start where its title
+// text does (Quarto's 1.2em indent would leave them left of that title)
+nav[role="doc-toc"]
+  li:has(> .nav-link > .header-section-number)
+  > ul
+  .nav-link:not(:has(> .header-section-number)) {
+  padding-left: calc(10px + var(--toc-number-width, 1.7em) + 0.265em);
+}
+
 nav[role="doc-toc"] .nav-link:hover {
   background-color: rgba($theme-main, 0.06);
 }
