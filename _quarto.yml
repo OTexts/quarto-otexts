@@ -32,5 +32,6 @@ execute:
 
 format:
   otexts-html:
+    toc-depth: 2
     theme:
       light: [book.scss]
