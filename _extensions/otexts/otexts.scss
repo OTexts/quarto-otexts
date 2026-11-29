@@ -467,6 +467,20 @@ nav[role="doc-toc"] .nav-link {
     color 0.15s ease;
 }
 
+// Numbered sections: a hanging indent, so a wrapped title lines up with the
+// title text rather than the number. The number column is sized by
+// toc-numbers.html; 0.265em is the space after the number in Fira Sans
+nav[role="doc-toc"] .nav-link:has(> .header-section-number) {
+  padding-left: calc(10px + var(--toc-number-width, 1.7em) + 0.265em);
+  text-indent: calc(-1 * (var(--toc-number-width, 1.7em) + 0.265em));
+}
+
+nav[role="doc-toc"] .nav-link > .header-section-number {
+  display: inline-block;
+  min-width: var(--toc-number-width, 1.7em);
+  text-indent: 0;
+}
+
 nav[role="doc-toc"] .nav-link:hover {
   background-color: rgba($theme-main, 0.06);
 }
