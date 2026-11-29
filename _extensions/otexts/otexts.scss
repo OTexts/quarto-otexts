@@ -46,6 +46,27 @@ $callout-color-tip: $theme-orange !default;
 
 /*-- scss:rules --*/
 
+// Hyphenate ragged-right body text (by the page's lang), but not the
+// sidebar or TOC, and avoid short last lines; headings are balanced over
+// their lines instead, unhyphenated
+main :is(p, li, dd, blockquote) {
+  hyphens: auto;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  hyphens: manual;
+  text-wrap: balance;
+}
+
 h1,
 h2 {
   border-bottom: 1px solid rgba($headings-color, 0.6);
